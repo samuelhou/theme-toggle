@@ -1,0 +1,19 @@
+# 构建产物
+bin/
+obj/
+dist/
+
+# 调试/IDE
+*.pdb
+*.user
+*.suo
+.vs/
+.idea/
+
+# 系统垃圾文件
+Thumbs.db
+desktop.ini
+
+# 说明：ToggleTheme.exe 是故意入库的预编译产物，方便直接双击使用。
+# 若你希望仓库只保留源码，取消下面一行的注释并删掉 exe：
+# ToggleTheme.exe

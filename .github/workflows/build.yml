@@ -1,0 +1,32 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with system csc.exe
+        shell: cmd
+        run: build.cmd /nopause
+
+      - name: Verify output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path ToggleTheme.exe)) { throw "ToggleTheme.exe was not produced" }
+          Get-Item ToggleTheme.exe | Select-Object Name, Length, LastWriteTime | Format-List
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToggleTheme
+          path: ToggleTheme.exe
+          if-no-files-found: error
